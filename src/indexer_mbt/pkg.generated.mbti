@@ -1,0 +1,123 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "zhanshishan/liwenscip/indexer_mbt"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/list",
+  "moonbitlang/parser/syntax",
+  "zhanshishan/liwenscip/scip_model",
+  "zhanshishan/liwenscip/scip_symbol",
+}
+
+// Values
+pub fn build_context(WorkspaceInput) -> WorkspaceIndexContext
+
+pub fn build_mbt_symbol(ModuleMeta, String, Array[@scip_symbol.Descriptor]) -> String
+
+pub fn collect_declarations(WorkspaceIndexContext, SourceFileInput, @list.List[@syntax.Impl], Array[@scip_model.Occurrence], Array[@scip_model.SymbolInfo]) -> Unit
+
+pub fn compute_full_pkg_path(ModuleMeta, String) -> String
+
+pub fn default_pkg_alias(String) -> String
+
+pub fn format_pkg_symbol(WorkspaceIndexContext, String, Array[@scip_symbol.Descriptor]) -> String
+
+pub fn index_workspace(WorkspaceInput, options? : IndexOptions) -> (@scip_model.ScipIndex, Array[String])
+
+pub fn ingest_mbtis(WorkspaceIndexContext, Array[MbtiFileInput]) -> Unit
+
+pub fn load_module_meta(String, String, Array[String]) -> (ModuleMeta, Map[String, String])
+
+pub fn parse_pkg_scope(ModuleMeta, PkgManifestInput, Array[String]) -> PkgScopeInfo
+
+pub fn register_export(WorkspaceIndexContext, String, String, String) -> Unit
+
+pub fn register_method(WorkspaceIndexContext, String, String, String, String) -> Unit
+
+pub fn register_ret_type(WorkspaceIndexContext, String, String, String) -> Unit
+
+pub fn reindex_single_file(WorkspaceIndexContext, SourceFileInput, options? : IndexOptions) -> (@scip_model.Document, Array[String])
+
+pub fn resolve_references(WorkspaceIndexContext, SourceFileInput, @list.List[@syntax.Impl], Array[@scip_model.Occurrence], IndexOptions) -> Unit
+
+pub fn type_to_key(WorkspaceIndexContext, String, FileRole, @syntax.Type) -> String
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum FileRole {
+  Normal
+  BlackboxTest
+  WhiteboxTest
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct IndexOptions {
+  emit_local_symbols : Bool
+  embed_document_text : Bool
+  max_ambiguous_candidates : Int32
+}
+pub fn IndexOptions::default() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct MbtiFileInput {
+  pkg_path : String
+  version : String
+  content : String
+}
+
+pub(all) struct ModuleMeta {
+  name : String
+  version : String
+  source_root : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PkgManifestInput {
+  pkg_dir : String
+  filename : String
+  content : String
+}
+
+pub(all) struct PkgScopeInfo {
+  full_pkg_path : String
+  normal_imports : Map[String, String]
+  test_imports : Map[String, String]
+  wbtest_imports : Map[String, String]
+}
+pub fn PkgScopeInfo::imports_for_role(Self, FileRole) -> Map[String, String]
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SourceFileInput {
+  relative_path : String
+  pkg_dir : String
+  role : FileRole
+  content : String
+}
+
+pub struct WorkspaceIndexContext {
+  mod_meta : ModuleMeta
+  dep_versions : Map[String, String]
+  pkg_scopes : Map[String, PkgScopeInfo]
+  pkg_exports : Map[String, Map[String, String]]
+  pkg_ret_types : Map[String, Map[String, String]]
+  pkg_methods : Map[String, Map[String, Map[String, String]]]
+  method_by_name : Map[String, Array[(String, String, String)]]
+  using_aliases : Map[String, Map[String, String]]
+  warnings : Array[String]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct WorkspaceInput {
+  project_root_uri : String
+  mod_manifest_name : String
+  mod_manifest_content : String
+  pkg_manifests : Array[PkgManifestInput]
+  external_mbtis : Array[MbtiFileInput]
+  source_files : Array[SourceFileInput]
+}
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,7 @@
+import {
+  "moonbitlang/core/debug",
+  "moonbit-community/treesitter",
+  "zhanshishan/liwenscip/scip_model",
+  "zhanshishan/liwenscip/scip_symbol",
+  "zhanshishan/liwenscip/span",
+}

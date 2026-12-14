@@ -1,0 +1,44 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "zhanshishan/liwenscip/indexer_ts"
+
+import {
+  "moonbit-community/treesitter",
+  "moonbitlang/core/debug",
+  "zhanshishan/liwenscip/scip_model",
+}
+
+// Values
+pub fn create_parser() -> @treesitter.Parser
+
+pub fn index_fallback_file(FallbackFileInput, LangProfile) -> @scip_model.Document
+
+pub fn resolve_relative_import(String, String) -> String?
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct FallbackFileInput {
+  relative_path : String
+  language : FallbackLanguage
+  content : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum FallbackLanguage {
+  TypeScript
+  Python
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct LangProfile {
+  language : FallbackLanguage
+  scip_language_name : String
+  query_source : String
+}
+pub fn LangProfile::python() -> Self
+pub fn LangProfile::typescript() -> Self
+
+// Type aliases
+
+// Traits

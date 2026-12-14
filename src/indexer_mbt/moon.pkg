@@ -1,0 +1,15 @@
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+  "moonbitlang/core/list",
+  "moonbitlang/moon_config",
+  "moonbitlang/parser",
+  "moonbitlang/parser/attribute",
+  "moonbitlang/parser/mbti_parser",
+  "moonbitlang/parser/mbti_ast",
+  "moonbitlang/parser/syntax",
+  "moonbitlang/lexer/basic",
+  "zhanshishan/liwenscip/scip_model",
+  "zhanshishan/liwenscip/scip_symbol",
+  "zhanshishan/liwenscip/span",
+}
