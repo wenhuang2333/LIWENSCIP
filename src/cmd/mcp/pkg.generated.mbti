@@ -1,0 +1,34 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "zhanshishan/liwenscip/cmd/mcp"
+
+import {
+  "colmugx/mcp/protocol/types",
+  "moonbitlang/core/json",
+  "zhanshishan/liwenscip/engine",
+  "zhanshishan/liwenscip/indexer_mbt",
+}
+
+// Values
+pub fn handle_call_hierarchy(@engine.RepoEngine, @json.Json) -> @types.ToolResult
+
+pub fn handle_find_symbol_refs(@engine.RepoEngine, @json.Json) -> @types.ToolResult
+
+pub fn handle_index_status(String, @engine.RepoEngine) -> @types.ToolResult
+
+pub fn handle_notify_file_changed(String, @engine.RepoEngine, @indexer_mbt.WorkspaceIndexContext, Map[String, String], @json.Json) -> @types.ToolResult
+
+pub fn handle_repo_map(@engine.RepoEngine, @json.Json) -> @types.ToolResult
+
+pub fn handle_symbol_outline(String, @engine.RepoEngine, @json.Json) -> @types.ToolResult
+
+pub fn init_workspace_engine(String, String) -> (@engine.RepoEngine, @indexer_mbt.WorkspaceIndexContext, Map[String, String])
+
+pub fn validate_workspace_relative_path(String, String) -> Result[String, String]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

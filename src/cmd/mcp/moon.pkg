@@ -1,0 +1,23 @@
+import {
+  "colmugx/mcp/protocol/types",
+  "colmugx/mcp/server",
+  "moonbitlang/core/debug",
+  "moonbitlang/core/env",
+  "moonbitlang/core/json",
+  "moonbitlang/core/path",
+  "moonbitlang/core/string",
+  "moonbitlang/x/fs",
+  "zhanshishan/liwenscip/engine",
+  "zhanshishan/liwenscip/graph",
+  "zhanshishan/liwenscip/indexer_mbt",
+  "zhanshishan/liwenscip/ppr",
+  "zhanshishan/liwenscip/repomap",
+}
+
+pkgtype(kind: "executable")
+
+supported_targets = "-all+native"
+
+options(
+  overrides: [ "zhanshishan/liwenscip/token_moontoken" ],
+)

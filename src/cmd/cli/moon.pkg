@@ -1,0 +1,29 @@
+import {
+  "moonbitlang/core/argparse",
+  "moonbitlang/core/async/process",
+  "moonbitlang/core/debug",
+  "moonbitlang/core/encoding/utf8",
+  "moonbitlang/core/env",
+  "moonbitlang/core/json",
+  "moonbitlang/core/path",
+  "moonbitlang/core/string",
+  "moonbitlang/x/crypto",
+  "moonbitlang/x/fs",
+  "zhanshishan/liwenscip/chunker",
+  "zhanshishan/liwenscip/engine",
+  "zhanshishan/liwenscip/eval",
+  "zhanshishan/liwenscip/graph",
+  "zhanshishan/liwenscip/indexer_mbt",
+  "zhanshishan/liwenscip/indexer_ts",
+  "zhanshishan/liwenscip/ppr",
+  "zhanshishan/liwenscip/repomap",
+  "zhanshishan/liwenscip/scip_model",
+}
+
+pkgtype(kind: "executable")
+
+supported_targets = "-all+native"
+
+options(
+  overrides: [ "zhanshishan/liwenscip/token_moontoken" ],
+)

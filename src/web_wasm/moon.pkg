@@ -1,0 +1,14 @@
+import {
+  "moonbitlang/core/json",
+  "zhanshishan/liwenscip/engine",
+  "zhanshishan/liwenscip/ppr",
+  "zhanshishan/liwenscip/repomap",
+}
+
+pkgtype(kind: "foreign_library")
+
+supported_targets = "+wasm-gc+js"
+
+options(
+  link: { "wasm-gc": { "use-js-builtin-string": true } },
+)
