@@ -1,0 +1,12 @@
+_build/
+target/
+.mooncakes/
+.liwenscip/
+*.scip
+*.wasm
+!web/public/presets/*.scip
+web/node_modules/
+web/dist/
+web/public/wasm/
+uncovered.log
+.DS_Store

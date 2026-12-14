@@ -1,0 +1,79 @@
+name: ci
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  check-and-test:
+    name: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ ubuntu-latest, macos-latest, windows-latest ]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup MoonBit
+        uses: moonbit-community/setup-moonbit@v1
+
+      - name: Toolchain info
+        run: moon version --all
+
+      - name: Update registry & check (deny-warn)
+        run: |
+          moon update
+          moon check --deny-warn
+
+      - name: Format & Interface (.mbti) hygiene
+        run: |
+          moon info
+          moon fmt
+          git diff --exit-code
+
+      - name: Test all targets (debug & release)
+        run: |
+          moon test --target all
+          moon test --target all --release
+
+      - name: CLI quickstart & MCP JSON-RPC E2E tests (Unix)
+        if: runner.os != 'Windows'
+        run: |
+          moon build src/cmd/cli
+          ./examples/quickstart.sh
+          moon build src/cmd/mcp
+          python3 tests/mcp/test_mcp.py
+
+  wasm-size-and-coverage:
+    name: wasm-gc bundle, static web & coverage gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: moonbit-community/setup-moonbit@v1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: web/package-lock.json
+
+      - name: Build Wasm-GC release & assert < 350KB
+        run: |
+          ./scripts/build_web.sh
+          SIZE=$(wc -c < web/public/wasm/liwenscip.wasm)
+          echo "Wasm-GC size: $SIZE bytes"
+          test "$SIZE" -lt 358400
+
+      - name: Build static HTML web bundle
+        run: |
+          cd web
+          npm ci
+          npm run build
+          test -f dist/index.html
+          test -f dist/wasm/liwenscip.wasm
+
+      - name: Coverage report (pure core)
+        run: |
+          moon test --enable-coverage src/pb_wire src/span src/scip_symbol src/scip_model src/graph src/ppr src/repomap src/chunker
+          moon coverage analyze
