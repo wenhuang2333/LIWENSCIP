@@ -1,0 +1,192 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "zhanshishan/liwenscip/scip_model"
+
+import {
+  "moonbitlang/core/debug",
+  "zhanshishan/liwenscip/pb_wire",
+  "zhanshishan/liwenscip/span",
+}
+
+// Values
+pub const KIND_CLASS : Int32 = 7
+
+pub const KIND_CONSTANT : Int32 = 8
+
+pub const KIND_CONSTRUCTOR : Int32 = 9
+
+pub const KIND_ENUM : Int32 = 11
+
+pub const KIND_ENUM_MEMBER : Int32 = 12
+
+pub const KIND_ERROR : Int32 = 63
+
+pub const KIND_FIELD : Int32 = 15
+
+pub const KIND_FUNCTION : Int32 = 17
+
+pub const KIND_INTERFACE : Int32 = 21
+
+pub const KIND_METHOD : Int32 = 26
+
+pub const KIND_MODULE : Int32 = 29
+
+pub const KIND_NAMESPACE : Int32 = 30
+
+pub const KIND_PACKAGE : Int32 = 35
+
+pub const KIND_PROTOCOL : Int32 = 42
+
+pub const KIND_STRUCT : Int32 = 49
+
+pub const KIND_TRAIT : Int32 = 53
+
+pub const KIND_TRAIT_METHOD : Int32 = 70
+
+pub const KIND_TYPE : Int32 = 54
+
+pub const KIND_TYPE_ALIAS : Int32 = 55
+
+pub const KIND_TYPE_PARAMETER : Int32 = 58
+
+pub const KIND_UNSPECIFIED : Int32 = 0
+
+pub const KIND_VARIABLE : Int32 = 61
+
+pub const ROLE_DEFINITION : Int32 = 0x1
+
+pub const ROLE_FORWARD_DEFINITION : Int32 = 0x40
+
+pub const ROLE_GENERATED : Int32 = 0x10
+
+pub const ROLE_IMPORT : Int32 = 0x2
+
+pub const ROLE_READ_ACCESS : Int32 = 0x8
+
+pub const ROLE_TEST : Int32 = 0x20
+
+pub const ROLE_WRITE_ACCESS : Int32 = 0x4
+
+pub fn decode_index(Bytes) -> ScipIndex raise ScipCodecError
+
+pub fn decode_index_streaming(Bytes, IndexVisitor) -> Unit raise ScipCodecError
+
+pub fn encode_index(ScipIndex, options? : EncodeOptions) -> Bytes
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub suberror ScipCodecError {
+  Wire(@pb_wire.WireError)
+  InvalidRangeLength(field_number~ : Int32, length~ : Int32)
+}
+pub impl Show for ScipCodecError
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Diagnostic {
+  severity : Int32
+  code : String
+  message : String
+  source : String
+  tags : Array[Int32]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Document {
+  relative_path : String
+  language : String
+  occurrences : Array[Occurrence]
+  symbols : Array[SymbolInfo]
+  text : String
+  position_encoding : @span.PositionEncoding
+}
+
+pub(all) struct EncodeOptions {
+  range_format : RangeEncodingMode
+}
+pub fn EncodeOptions::default() -> Self
+
+pub(all) struct IndexVisitor {
+  on_metadata : (Metadata) -> Unit
+  on_document : (Document) -> Unit
+  on_external_symbol : (SymbolInfo) -> Unit
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Metadata {
+  version : Int32
+  tool_info : ToolInfo
+  project_root : String
+  text_document_encoding : Int32
+}
+pub fn Metadata::empty() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Occurrence {
+  range : @span.ScipRange
+  symbol : String
+  symbol_roles : SymbolRoles
+  override_documentation : Array[String]
+  syntax_kind : Int32
+  diagnostics : Array[Diagnostic]
+  enclosing_range : @span.ScipRange?
+}
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) enum RangeEncodingMode {
+  Dual
+  Typed
+  LegacyPacked
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Relationship {
+  symbol : String
+  is_reference : Bool
+  is_implementation : Bool
+  is_type_definition : Bool
+  is_definition : Bool
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ScipIndex {
+  metadata : Metadata
+  documents : Array[Document]
+  external_symbols : Array[SymbolInfo]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Signature {
+  language : String
+  text : String
+  occurrences : Array[Occurrence]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SymbolInfo {
+  symbol : String
+  documentation : Array[String]
+  relationships : Array[Relationship]
+  kind : Int32
+  display_name : String
+  signature_documentation : Signature?
+  enclosing_symbol : String
+}
+
+#derive(Eq, Hash, @debug.Debug)
+pub(all) struct SymbolRoles(Int32)
+pub fn SymbolRoles::empty() -> Self
+pub fn SymbolRoles::has(Self, Int32) -> Bool
+pub fn SymbolRoles::is_definition(Self) -> Bool
+pub fn SymbolRoles::is_reference(Self) -> Bool
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ToolInfo {
+  name : String
+  version : String
+  arguments : Array[String]
+}
+pub fn ToolInfo::empty() -> Self
+
+// Type aliases
+
+// Traits

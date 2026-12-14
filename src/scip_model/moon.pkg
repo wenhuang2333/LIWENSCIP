@@ -1,0 +1,9 @@
+import {
+  "moonbitlang/core/debug",
+  "zhanshishan/liwenscip/pb_wire",
+  "zhanshishan/liwenscip/span",
+}
+
+import {
+  "moonbitlang/core/quickcheck",
+} for "test"

@@ -1,0 +1,74 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "zhanshishan/liwenscip/scip_symbol"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn format_symbol(ScipSymbol) -> String
+
+pub fn is_local_fast(String) -> Bool
+
+pub fn parent_symbol(GlobalSymbol) -> GlobalSymbol?
+
+pub fn parse_symbol(String) -> ScipSymbol raise SymbolParseError
+
+pub fn short_name(ScipSymbol) -> String
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub suberror SymbolParseError {
+  EmptySymbol
+  InvalidLocalId(offset~ : Int32)
+  MissingHeaderField(field~ : String, offset~ : Int32)
+  UnexpectedChar(expected~ : String, actual~ : String, offset~ : Int32)
+  UnterminatedEscape(offset~ : Int32)
+  MissingDescriptors
+  InvalidDisambiguator(offset~ : Int32)
+}
+pub impl Show for SymbolParseError
+
+// Types and methods
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct Descriptor {
+  name : String
+  disambiguator : String
+  suffix : DescriptorSuffix
+}
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) enum DescriptorSuffix {
+  Namespace
+  Type
+  Term
+  Method
+  TypeParameter
+  Parameter
+  Meta
+  Macro
+}
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct GlobalSymbol {
+  scheme : String
+  pkg : PackageId
+  descriptors : Array[Descriptor]
+}
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct PackageId {
+  manager : String
+  name : String
+  version : String
+}
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) enum ScipSymbol {
+  Local(String)
+  Global(GlobalSymbol)
+}
+
+// Type aliases
+
+// Traits

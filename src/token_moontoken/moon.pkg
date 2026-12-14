@@ -1,0 +1,6 @@
+import {
+  "moonbitstack/moontoken",
+  "moonbitstack/moontoken/vocab",
+}
+
+virtual(implement: "zhanshishan/liwenscip/token_port")

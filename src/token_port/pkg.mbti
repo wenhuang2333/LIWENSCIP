@@ -1,0 +1,5 @@
+package "zhanshishan/liwenscip/token_port"
+
+pub fn count_tokens(String) -> Int
+
+pub fn tokenizer_name() -> String

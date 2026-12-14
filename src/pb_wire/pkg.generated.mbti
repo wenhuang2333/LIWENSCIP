@@ -1,0 +1,79 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "zhanshishan/liwenscip/pb_wire"
+
+import {
+  "moonbitlang/core/buffer",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub const MAX_RECURSION_DEPTH : Int32 = 64
+
+pub const WIRE_EGROUP : Int32 = 4
+
+pub const WIRE_I32 : Int32 = 5
+
+pub const WIRE_I64 : Int32 = 1
+
+pub const WIRE_LEN : Int32 = 2
+
+pub const WIRE_SGROUP : Int32 = 3
+
+pub const WIRE_VARINT : Int32 = 0
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub suberror WireError {
+  UnexpectedEof(offset~ : Int32)
+  VarintOverflow(offset~ : Int32)
+  InvalidWireType(wire_type~ : Int32, offset~ : Int32)
+  InvalidFieldNumber(field_number~ : Int32, offset~ : Int32)
+  NegativeLength(length~ : Int32, offset~ : Int32)
+  LengthExceedsLimit(length~ : Int32, remaining~ : Int32, offset~ : Int32)
+  InvalidUtf8(offset~ : Int32)
+  RecursionLimitExceeded(depth~ : Int32)
+}
+pub impl Show for WireError
+
+// Types and methods
+pub struct PbReader {
+  buf : Bytes
+  mut pos : Int32
+  limit : Int32
+  depth : Int32
+}
+pub fn PbReader::is_eof(Self) -> Bool
+pub fn PbReader::new(Bytes) -> Self
+pub fn PbReader::position(Self) -> Int32
+pub fn PbReader::read_bool(Self) -> Bool raise WireError
+pub fn PbReader::read_bytes_view(Self) -> BytesView raise WireError
+pub fn PbReader::read_int32(Self) -> Int32 raise WireError
+pub fn PbReader::read_sint32(Self) -> Int32 raise WireError
+pub fn PbReader::read_string(Self) -> String raise WireError
+pub fn PbReader::read_sub_reader(Self) -> Self raise WireError
+pub fn PbReader::read_tag(Self) -> (Int32, Int32) raise WireError
+pub fn PbReader::read_varint64(Self) -> UInt64 raise WireError
+pub fn PbReader::remaining(Self) -> Int32
+pub fn PbReader::skip_field(Self, Int32) -> Unit raise WireError
+
+pub struct PbWriter {
+  buf : @buffer.Buffer
+}
+pub fn PbWriter::length(Self) -> Int32
+pub fn PbWriter::new(capacity? : Int32) -> Self
+pub fn PbWriter::reset(Self) -> Unit
+pub fn PbWriter::to_bytes(Self) -> Bytes
+pub fn PbWriter::write_bool_field(Self, Int32, Bool) -> Unit
+pub fn PbWriter::write_bytes_field(Self, Int32, BytesView) -> Unit
+pub fn PbWriter::write_fixed32_le(Self, Int32) -> Unit
+pub fn PbWriter::write_int32(Self, Int32) -> Unit
+pub fn PbWriter::write_int32_field(Self, Int32, Int32) -> Unit
+pub fn PbWriter::write_sint32(Self, Int32) -> Unit
+pub fn PbWriter::write_string_field(Self, Int32, String) -> Unit
+pub fn PbWriter::write_sub_message(Self, Int32, Self, (Self) -> Unit, write_empty? : Bool) -> Unit
+pub fn PbWriter::write_tag(Self, Int32, Int32) -> Unit
+pub fn PbWriter::write_varint64(Self, UInt64) -> Unit
+
+// Type aliases
+
+// Traits

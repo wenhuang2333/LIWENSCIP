@@ -1,0 +1,47 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "zhanshishan/liwenscip/span"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct LineIndex {
+  source : String
+  line_starts : Array[Int32]
+  line_ends : Array[Int32]
+  ascii_only : Array[Bool]
+}
+pub fn LineIndex::line_count(Self) -> Int32
+pub fn LineIndex::line_text(Self, Int32) -> String
+pub fn LineIndex::new(String) -> Self
+pub fn LineIndex::slice_range(Self, ScipRange, PositionEncoding) -> String
+pub fn LineIndex::to_utf16_offset(Self, Int32, Int32, PositionEncoding) -> Int32
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) enum PositionEncoding {
+  Unspecified
+  Utf8
+  Utf16
+  Utf32
+}
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct ScipRange {
+  start_line : Int32
+  start_char : Int32
+  end_line : Int32
+  end_char : Int32
+}
+pub fn ScipRange::contains(Self, Self) -> Bool
+pub fn ScipRange::empty() -> Self
+pub fn ScipRange::is_single_line(Self) -> Bool
+pub fn ScipRange::is_valid(Self) -> Bool
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,85 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "zhanshishan/liwenscip"
+
+import {
+  "zhanshishan/liwenscip/chunker",
+  "zhanshishan/liwenscip/engine",
+  "zhanshishan/liwenscip/graph",
+  "zhanshishan/liwenscip/ppr",
+  "zhanshishan/liwenscip/repomap",
+  "zhanshishan/liwenscip/scip_model",
+  "zhanshishan/liwenscip/scip_symbol",
+  "zhanshishan/liwenscip/span",
+}
+
+// Values
+pub fn decode_index(Bytes) -> @scip_model.ScipIndex raise @scip_model.ScipCodecError
+
+pub fn encode_index(@scip_model.ScipIndex, options? : @scip_model.EncodeOptions) -> Bytes
+
+pub fn format_symbol(@scip_symbol.ScipSymbol) -> String
+
+pub fn parse_symbol(String) -> @scip_symbol.ScipSymbol raise @scip_symbol.SymbolParseError
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+pub using @chunker {type ChunkConfig}
+
+pub using @chunker {type CodeChunk}
+
+pub using @graph {type DefSpan}
+
+pub using @scip_symbol {type Descriptor}
+
+pub using @scip_symbol {type DescriptorSuffix}
+
+pub using @scip_model {type Document}
+
+pub using @engine {type EngineStats}
+
+pub using @graph {type FileId}
+
+pub using @scip_symbol {type GlobalSymbol}
+
+pub using @span {type LineIndex}
+
+pub using @engine {type LoadStats}
+
+pub using @scip_model {type Occurrence}
+
+pub using @span {type PositionEncoding}
+
+pub using @ppr {type PprConfig}
+
+pub using @ppr {type PprQuery}
+
+pub using @ppr {type PprResult}
+
+pub using @engine {type RepoEngine}
+
+pub using @repomap {type RepoMapConfig}
+
+pub using @repomap {type RepoMapResult}
+
+pub using @scip_model {type ScipCodecError}
+
+pub using @scip_model {type ScipIndex}
+
+pub using @span {type ScipRange}
+
+pub using @scip_symbol {type ScipSymbol}
+
+pub using @graph {type SymId}
+
+pub using @graph {type SymbolGraph}
+
+pub using @scip_model {type SymbolInfo}
+
+pub using @scip_symbol {type SymbolParseError}
+
+pub using @scip_model {type SymbolRoles}
+
+// Traits
