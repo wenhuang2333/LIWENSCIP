@@ -1,0 +1,41 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "zhanshishan/liwenscip/eval"
+
+import {
+  "moonbitlang/core/debug",
+  "zhanshishan/liwenscip/engine",
+}
+
+// Values
+pub fn compute_query_metrics(Array[String], Array[String]) -> (Double, Double, Double, Double)
+
+pub fn rank_bm25(Map[String, String], String, String) -> Array[(String, Double)]
+
+pub fn run_ppr_eval(@engine.RepoEngine, Array[EvalSample], Array[Int32], baselines? : Array[String]) -> Array[EvalRow]
+
+pub fn tokenize_terms(String) -> Array[String]
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct EvalRow {
+  budget : Int32
+  method_name : String
+  recall : Double
+  hit_rate : Double
+  mrr : Double
+  ndcg : Double
+  avg_utilization : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct EvalSample {
+  commit_sha : String
+  seed_file : String
+  target_files : Array[String]
+}
+
+// Type aliases
+
+// Traits

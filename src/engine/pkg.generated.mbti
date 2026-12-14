@@ -1,0 +1,85 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "zhanshishan/liwenscip/engine"
+
+import {
+  "moonbitlang/core/debug",
+  "zhanshishan/liwenscip/chunker",
+  "zhanshishan/liwenscip/graph",
+  "zhanshishan/liwenscip/ppr",
+  "zhanshishan/liwenscip/repomap",
+  "zhanshishan/liwenscip/scip_model",
+  "zhanshishan/liwenscip/span",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct EngineStats {
+  epoch : Int32
+  active_files : Int32
+  defined_symbols : Int32
+  total_source_tokens : Int32
+  tokenizer : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct LoadStats {
+  documents : Int32
+  external_symbols : Int32
+  epoch : Int32
+}
+
+pub struct RepoEngine {
+  graph : @graph.SymbolGraph
+  docs : Map[String, @scip_model.Document]
+  sources : Map[String, String]
+  line_indexes : Map[String, @span.LineIndex]
+  mut metadata : @scip_model.Metadata
+  mut cached_csr : @ppr.CompiledCsr?
+  mut cached_idf : Bool
+  mut warm_cache : @ppr.WarmStartCache?
+  mut cached_ranked_epoch : Int32
+  mut cached_ranked_fp : String
+  mut cached_ranked_defs : Array[@ppr.RankedDef]
+  mut cached_file_scores : Map[@graph.FileId, Double]
+  mut total_source_tokens_cache : Int32?
+}
+pub fn RepoEngine::build_repomap(Self, focus_files? : Array[String], focus_symbols? : Array[String], ppr_config? : @ppr.PprConfig, map_config? : @repomap.RepoMapConfig) -> @repomap.RepoMapResult
+pub fn RepoEngine::chunk_file(Self, String, config? : @chunker.ChunkConfig) -> Array[@chunker.CodeChunk]
+pub fn RepoEngine::file_paths(Self) -> Array[String]
+pub fn RepoEngine::load_index(Self, @scip_model.ScipIndex) -> LoadStats
+pub fn RepoEngine::load_scip_bytes(Self, Bytes) -> LoadStats raise @scip_model.ScipCodecError
+pub fn RepoEngine::new() -> Self
+pub fn RepoEngine::query_subgraph(Self, focus_files? : Array[String], focus_symbols? : Array[String], ppr_config? : @ppr.PprConfig, top_k_files? : Int32) -> SubgraphView
+pub fn RepoEngine::register_source(Self, String, String) -> Unit
+pub fn RepoEngine::remove_document(Self, String) -> Bool
+pub fn RepoEngine::stats(Self) -> EngineStats
+pub fn RepoEngine::upsert_document(Self, @scip_model.Document, source? : String) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SubgraphEdge {
+  src : Int32
+  dst : Int32
+  weight : Double
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SubgraphNode {
+  id : Int32
+  path : String
+  score : Double
+  is_focus : Bool
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SubgraphView {
+  nodes : Array[SubgraphNode]
+  edges : Array[SubgraphEdge]
+}
+
+// Type aliases
+
+// Traits

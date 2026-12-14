@@ -1,0 +1,11 @@
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/set",
+  "zhanshishan/liwenscip/scip_model",
+  "zhanshishan/liwenscip/scip_symbol",
+  "zhanshishan/liwenscip/span",
+}
+
+import {
+  "moonbitlang/core/quickcheck",
+} for "test"

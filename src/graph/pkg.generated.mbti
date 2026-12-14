@@ -1,0 +1,125 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "zhanshishan/liwenscip/graph"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/set",
+  "zhanshishan/liwenscip/scip_model",
+  "zhanshishan/liwenscip/span",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum CallDirection {
+  Incoming
+  Outgoing
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CallTreeNode {
+  sym : SymId
+  symbol_name : String
+  call_count : Int32
+  children : Array[CallTreeNode]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct DefSpan {
+  file : FileId
+  sym : SymId
+  ident_range : @span.ScipRange
+  enclosing_range : @span.ScipRange
+  display_name : String
+  kind : Int32
+  is_test : Bool
+  is_generated : Bool
+  documentation : Array[String]
+  signature_text : String?
+}
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) enum EdgeConfidence {
+  Exact
+  ScopedUnique
+  Heuristic
+}
+pub fn EdgeConfidence::max(Self, Self) -> Self
+pub fn EdgeConfidence::weight(Self) -> Double
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct FileId(Int32)
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ImplContrib {
+  implementor : SymId
+  target_trait : SymId
+  is_reference : Bool
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RefAgg {
+  mut count : Int32
+  mut role_mask : Int32
+  mut max_confidence : EdgeConfidence
+}
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct SymId(Int32)
+
+pub struct SymbolGraph {
+  mut epoch : Int32
+  file_paths : Array[String]
+  file_ids : Map[String, FileId]
+  file_languages : Array[String]
+  file_encodings : Array[@span.PositionEncoding]
+  active_files : @set.Set[FileId]
+  sym_names : Array[String]
+  sym_ids : Map[String, SymId]
+  sym_kinds : Array[Int32]
+  sym_display_names : Array[String]
+  sym_defs : Map[SymId, Array[DefSpan]]
+  sym_refs : Map[SymId, Map[FileId, RefAgg]]
+  call_out : Map[SymId, Map[SymId, Int32]]
+  call_in : Map[SymId, Map[SymId, Int32]]
+  impl_trait_to_impls : Map[SymId, Map[SymId, Int32]]
+  impl_impl_to_traits : Map[SymId, Map[SymId, Int32]]
+  ref_equiv_edges : Map[SymId, Map[SymId, Int32]]
+  file_defs : Map[FileId, Array[DefSpan]]
+  file_refs : Map[FileId, Map[SymId, RefAgg]]
+  file_call_contrib : Map[FileId, Array[(SymId, SymId, Int32)]]
+  file_impl_contrib : Map[FileId, Array[ImplContrib]]
+}
+pub fn SymbolGraph::active_file_count(Self) -> Int32
+pub fn SymbolGraph::active_file_ids(Self) -> Array[FileId]
+pub fn SymbolGraph::all_defs(Self) -> Array[DefSpan]
+pub fn SymbolGraph::call_hierarchy(Self, SymId, CallDirection, max_depth? : Int32, max_nodes? : Int32) -> CallTreeNode
+pub fn SymbolGraph::call_in_map(Self, SymId) -> Map[SymId, Int32]
+pub fn SymbolGraph::call_out_map(Self, SymId) -> Map[SymId, Int32]
+pub fn SymbolGraph::canonical_snapshot(Self) -> String
+pub fn SymbolGraph::defined_sym_ids(Self) -> Array[SymId]
+pub fn SymbolGraph::epoch(Self) -> Int32
+pub fn SymbolGraph::file_def_list(Self, FileId) -> Array[DefSpan]
+pub fn SymbolGraph::file_id_of(Self, String) -> FileId?
+pub fn SymbolGraph::file_path(Self, FileId) -> String
+pub fn SymbolGraph::file_ref_map(Self, FileId) -> Map[SymId, RefAgg]
+pub fn SymbolGraph::find_definitions(Self, SymId) -> Array[DefSpan]
+pub fn SymbolGraph::find_implementations(Self, SymId) -> Array[SymId]
+pub fn SymbolGraph::find_references(Self, SymId, include_related_impls? : Bool) -> Array[(FileId, RefAgg)]
+pub fn SymbolGraph::new() -> Self
+pub fn SymbolGraph::remove_document(Self, String) -> Bool
+pub fn SymbolGraph::remove_document_by_id(Self, FileId) -> Bool
+pub fn SymbolGraph::search_symbols(Self, String, limit? : Int32) -> Array[SymId]
+pub fn SymbolGraph::sym_doc_frequency(Self, SymId) -> Int32
+pub fn SymbolGraph::sym_id_of(Self, String) -> SymId?
+pub fn SymbolGraph::sym_kind(Self, SymId) -> Int32
+pub fn SymbolGraph::sym_name(Self, SymId) -> String
+pub fn SymbolGraph::trait_implementors(Self, SymId) -> Array[SymId]
+pub fn SymbolGraph::upsert_document(Self, @scip_model.Document, confidence? : EdgeConfidence) -> FileId
+
+// Type aliases
+
+// Traits

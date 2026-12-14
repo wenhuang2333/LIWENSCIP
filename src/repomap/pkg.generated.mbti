@@ -1,0 +1,58 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "zhanshishan/liwenscip/repomap"
+
+import {
+  "moonbitlang/core/debug",
+  "zhanshishan/liwenscip/graph",
+  "zhanshishan/liwenscip/ppr",
+  "zhanshishan/liwenscip/span",
+}
+
+// Values
+pub fn build_outline_forest(Array[@graph.DefSpan], @span.LineIndex?, Int32) -> Array[OutlineNode]
+
+pub fn compile_repomap(@graph.SymbolGraph, Map[String, @span.LineIndex], Array[@ppr.RankedDef], Array[@graph.FileId], RepoMapConfig, Int32) -> RepoMapResult
+
+pub fn extract_signature_lines(@graph.DefSpan, @span.LineIndex?, Int32) -> (Int32, Int32)
+
+pub fn render_selected_defs(@graph.SymbolGraph, Map[String, @span.LineIndex], Array[@ppr.RankedDef], Bool, Int32) -> (String, Array[String])
+
+pub fn synthesize_signature(@graph.DefSpan) -> String
+
+// Errors
+
+// Types and methods
+pub(all) struct OutlineNode {
+  def_span : @graph.DefSpan
+  parent : Int32?
+  children : Array[Int32]
+  sig_start : Int32
+  sig_end : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RepoMapConfig {
+  max_tokens : Int32
+  show_line_numbers : Bool
+  include_docstrings : Bool
+  max_sig_lines : Int32
+  backfill_window : Int32
+  exclude_focus_files : Bool
+  max_candidates : Int32
+}
+pub fn RepoMapConfig::default() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RepoMapResult {
+  content : String
+  used_tokens : Int32
+  budget_tokens : Int32
+  selected_files : Array[String]
+  selected_def_count : Int32
+  total_source_tokens : Int32
+  compression_ratio : Double
+}
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,84 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "zhanshishan/liwenscip/ppr"
+
+import {
+  "moonbitlang/core/debug",
+  "zhanshishan/liwenscip/graph",
+}
+
+// Values
+pub fn build_init_vector(CompiledCsr, FixedArray[Double], WarmStartCache?, String) -> FixedArray[Double]
+
+pub fn build_teleport_vector(CompiledCsr, @graph.SymbolGraph, PprQuery) -> FixedArray[Double]
+
+pub fn compile_csr(@graph.SymbolGraph, PprConfig, focus_is_test? : Bool) -> CompiledCsr
+
+pub fn compute_fingerprint(PprQuery, PprConfig) -> String
+
+pub fn run_ppr(@graph.SymbolGraph, CompiledCsr, PprQuery, PprConfig, warm_opt? : WarmStartCache?) -> PprResult
+
+pub fn solve_power_iteration(CompiledCsr, FixedArray[Double], FixedArray[Double], Double, Double, Int32) -> (FixedArray[Double], Int32, Double)
+
+// Errors
+
+// Types and methods
+pub struct CompiledCsr {
+  epoch : Int32
+  num_files : Int32
+  num_syms : Int32
+  total_nodes : Int32
+  node_to_file : FixedArray[@graph.FileId]
+  file_to_node : Map[@graph.FileId, Int32]
+  node_to_sym : FixedArray[@graph.SymId]
+  sym_to_node : Map[@graph.SymId, Int32]
+  row_ptr : FixedArray[Int32]
+  col_idx : FixedArray[Int32]
+  norm_weights : FixedArray[Double]
+  dangling_nodes : FixedArray[Int32]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PprConfig {
+  alpha : Double
+  tolerance : Double
+  max_iters : Int32
+  enable_idf : Bool
+  beta_own : Double
+  beta_contain : Double
+  beta_call : Double
+  beta_impl : Double
+  gamma_rev : Double
+  gamma_call_rev : Double
+  file_prior_blend : Double
+}
+pub fn PprConfig::default() -> Self
+
+pub(all) struct PprQuery {
+  focus_files : Array[@graph.FileId]
+  focus_symbols : Array[@graph.SymId]
+  focus_is_test : Bool
+}
+
+pub struct PprResult {
+  file_scores : Map[@graph.FileId, Double]
+  ranked_defs : Array[RankedDef]
+  iterations : Int32
+  l1_residual : Double
+  next_warm : WarmStartCache
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RankedDef {
+  def_span : @graph.DefSpan
+  score : Double
+}
+
+pub struct WarmStartCache {
+  focus_fingerprint : String
+  file_mass : Map[@graph.FileId, Double]
+  sym_mass : Map[@graph.SymId, Double]
+}
+
+// Type aliases
+
+// Traits
